@@ -1,0 +1,71 @@
+#include <stdio.h>
+#include <string.h>
+int main() {
+    char str1[100], str2[100], sub[50];
+    int choice;
+    printf("Enter first string: ");
+    gets(str1);
+    do {
+        printf("\n\n===== STRING MENU =====");
+        printf("\n1. Length of String");
+        printf("\n2. Reverse String");
+        printf("\n3. Compare Two Strings");
+        printf("\n4. Check Palindrome");
+        printf("\n5. Check Substring");
+        printf("\n6. Exit");
+        printf("\nEnter choice: ");
+        scanf("%d", &choice);
+        getchar(); // to clear buffer
+        switch(choice) {
+            case 1:
+                printf("Length = %lu", strlen(str1));
+                break;
+
+            case 2:
+                printf("Reverse = %s", strrev(str1));
+                break;
+
+            case 3:
+                printf("Enter second string: ");
+                gets(str2);
+
+                if(strcmp(str1, str2) == 0)
+                    printf("Strings are Equal");
+                else
+                    printf("Strings are Not Equal");
+                break;
+
+            case 4: {
+                char temp[100];
+                strcpy(temp, str1);
+                strrev(temp);
+
+                if(strcmp(str1, temp) == 0)
+                    printf("Palindrome String");
+                else
+                    printf("Not Palindrome");
+                break;
+            }
+
+            case 5:
+                printf("Enter substring: ");
+                gets(sub);
+
+                if(strstr(str1, sub) != NULL)
+                    printf("Substring Found!");
+                else
+                    printf("Substring Not Found!");
+                break;
+
+            case 6:
+                printf("Exiting...");
+                break;
+
+            default:
+                printf("Invalid Choice!");
+        }
+
+    } while(choice != 6);
+
+    return 0;
+}
